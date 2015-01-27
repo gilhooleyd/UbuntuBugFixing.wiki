@@ -18,11 +18,15 @@ Chroot is the lightest way of testing a different release. It will take a shell 
 
 The debootstrap command will create a light Ubuntu filesystem in a specified folder.
 More information on these commands can be found [here](http://packaging.ubuntu.com/html/chroots.html).
+
 ### TestDrive
 Testdrive is usefull for when you need a full virtualized environment for testing.[here](https://wiki.ubuntu.com/QATeam/Testdrive Installation guide is here)
+
 ## Package Types
 When linux was first created packagers did not use specific version control. Instead, they created layered tarballs with each official version and implemented changes from different developers in the form of "patches". Many packages are still maintained in this way, so it is necessary to know how to use both the apt-get system of obtaining source code as well as using bazaar (Ubuntu's version control).
+
 ### Traditional packaging
  [More information can be found here](http://packaging.ubuntu.com/html/traditional-packaging.html)
+
 ### Ubuntu Distributed Development (UDD)
  [More information can be found here](http://packaging.ubuntu.com/html/udd-intro.html) 
