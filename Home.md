@@ -65,9 +65,9 @@ For your first bug, it will probably be easiest to choose one from the list we'v
 
 When searching for bugs on your own, there are a few things you can do to maximize your potential to find good bugs:
 
-    * Search [Hundred Papercuts](https://bugs.launchpad.net/hundredpapercuts) and sort by Date, followed by Status. Newer bugs are more likely to have packages that still have the CURRENT status in bazaar. Also, Bugs with the 'Triaged' status have been confirmed and located by a code expert, and are waiting for a fix
+* Search [Hundred Papercuts](https://bugs.launchpad.net/hundredpapercuts) and sort by Date, followed by Status. Newer bugs are more likely to have packages that still have the CURRENT status in bazaar. Also, Bugs with the 'Triaged' status have been confirmed and located by a code expert, and are waiting for a fix
 
-    * You may also try searching 'bitesize' on [Launchpad](https://bugs.launchpad.net/). The bugs you'll find there are confirmed by developers to be small enough for beginners to handle. 
+* You may also try searching 'bitesize' on [Launchpad](https://bugs.launchpad.net/). The bugs you'll find there are confirmed by developers to be small enough for beginners to handle. 
 
 ## Fixing Bugs with Bazaar
 
