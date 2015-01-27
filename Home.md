@@ -2,19 +2,20 @@
 ## Dev communication
 ### IRC channels
 #### Freenode
-/#ubuntu-quality -- the new and improved bug fixers
-/#ubuntu-bugs -- older but still popular bug fixers
-/#ubuntu -- general help
-/#ubuntu-devel
-/#ubuntu-desktop -- for gnome, unity, etc help
-#### Mailing Lists
-https://lists.ubuntu.com/mailman/listinfo/ubuntu-devel-announce (announce-only, the most important development announcements go here)
-https://lists.ubuntu.com/mailman/listinfo/ubuntu-devel (general Ubuntu development discussion)
-https://lists.ubuntu.com/mailman/listinfo/ubuntu-motu (MOTU Team discussion, get help with packaging)
+\#ubuntu-quality -- the new and improved bug fixers  
+\#ubuntu-bugs -- older but still popular bug fixers  
+\#ubuntu -- general help  
+\#ubuntu-devel  
+\#ubuntu-desktop -- for gnome, unity, etc help  
+#### Mailing Lists  
+https://lists.ubuntu.com/mailman/listinfo/ubuntu-devel-announce (announce-only, the most important development announcements go here)  
+https://lists.ubuntu.com/mailman/listinfo/ubuntu-devel (general Ubuntu development discussion)  
+https://lists.ubuntu.com/mailman/listinfo/ubuntu-motu (MOTU Team discussion, get help with packaging)  
 ## Using different Ubuntu Versions
 Even though you may have Ubuntu installed, many of the bugs call for different releases and have different package requirements. In order work on these systems, Ubuntu has released a few tools that allow lightweight virtualization to take place.
 ### Chroot
 Chroot is the lightest way of testing a different release. It will take a shell and change it's environment such that the top level folder is the folder specified. For example, if I have a file "~/trusty" which holds the Ubuntu Trusty filesystem within it, then the command "sudo chroot trusty" will change the root to appear to be located within this file.
+
 The debootstrap command will create a light Ubuntu filesystem in a specified folder.
 More information on these commands can be found [http://packaging.ubuntu.com/html/chroots.html here].
 ### TestDrive
