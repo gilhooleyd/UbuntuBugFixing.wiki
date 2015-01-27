@@ -1,6 +1,6 @@
 ## Important Links
 [Most recent bitsized bugs](https://bugs.launchpad.net/ubuntu/+bugs?field.searchtext=&field.status:list=TRIAGED&assignee_option=none&field.assignee=&field.bug_reporter=&field.bug_commenter=&field.subscriber=&field.structural_subscriber=&field.component-empty-marker=1&field.tag=bitesize&field.tags_combinator=ANY&field.status_upstream-empty-marker=1&field.has_cve.used=&field.omit_dupes.used=&field.omit_dupes=on&field.affects_me.used=&field.has_no_package.used=&field.has_patch.used=&field.has_branches.used=&field.has_branches=on&field.has_no_branches.used=&field.has_no_branches=on&field.has_blueprints.used=&field.has_blueprints=on&field.has_no_blueprints.used=&field.has_no_blueprints=on&search=Search&orderby=-date_last_updated&start=0)  
-[Tutorial](http://packaging.ubuntu.com/html/index.html)
+[Tutorial](http://packaging.ubuntu.com/html/index.html)  
 [Setup](http://packaging.ubuntu.com/html/getting-set-up.html)
 
 ## Dev communication
