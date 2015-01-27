@@ -17,12 +17,12 @@ Even though you may have Ubuntu installed, many of the bugs call for different r
 Chroot is the lightest way of testing a different release. It will take a shell and change it's environment such that the top level folder is the folder specified. For example, if I have a file "~/trusty" which holds the Ubuntu Trusty filesystem within it, then the command "sudo chroot trusty" will change the root to appear to be located within this file.
 
 The debootstrap command will create a light Ubuntu filesystem in a specified folder.
-More information on these commands can be found [http://packaging.ubuntu.com/html/chroots.html here].
+More information on these commands can be found [here](http://packaging.ubuntu.com/html/chroots.html).
 ### TestDrive
-Testdrive is usefull for when you need a full virtualized environment for testing. [https://wiki.ubuntu.com/QATeam/Testdrive Installation guide is here]
+Testdrive is usefull for when you need a full virtualized environment for testing.[here](https://wiki.ubuntu.com/QATeam/Testdrive Installation guide is here)
 ## Package Types
 When linux was first created packagers did not use specific version control. Instead, they created layered tarballs with each official version and implemented changes from different developers in the form of "patches". Many packages are still maintained in this way, so it is necessary to know how to use both the apt-get system of obtaining source code as well as using bazaar (Ubuntu's version control).
 ### Traditional packaging
- [http://packaging.ubuntu.com/html/traditional-packaging.html More information can be found here]
+ [More information can be found here](http://packaging.ubuntu.com/html/traditional-packaging.html)
 ### Ubuntu Distributed Development (UDD)
- [http://packaging.ubuntu.com/html/udd-intro.html More information can be found here]
+ [More information can be found here](http://packaging.ubuntu.com/html/udd-intro.html) 
