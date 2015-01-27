@@ -44,6 +44,54 @@ When linux was first created packagers did not use specific version control. Ins
 ### Ubuntu Distributed Development (UDD)
  [More information can be found here](http://packaging.ubuntu.com/html/udd-intro.html) 
 
+## Fixing Bugs with Bazaar
+<FINDING A BUG>
+
+### Preparing for Edits
+
+Once you've found a bug, you will need create a bazaar repository for the source code:
+
+    bzr init-repo <package_name>
+
+Next, you will need to get the source code. The package path may be found by clicking the package in the bug description, then clicking on the top-left. The first link starting with 'lp' is typically the one you want:
+
+    bzr branch <package_path>
+
+Move into the package directory
+
+    cd <package_name>
+
+It is a good idea to build the package now to ensure it doesn't have any fatal errors beforehand (some of the newer packages are too broken to even test!). This will also alert you if you don't have the dependencies required to build the package
+
+    bzr builddeb -- -S -us -uc
+
+### Creating a patch
+
+If you are able to get the package to build, its time to start fixing the bug! First, try to create a patch:
+
+    edit-patch <patch_name>
+
+If the command completes successfully, you are good to go. Make your changes in the package, and press <Ctrl-d> to exit the edit-patch shell when you are finished.
+
+If there is no patch system installed for that package yet, the command will fail. In that case, move back into your root bazaar repository, and get a copy of the branch for comparison:
+
+    bzr branch <package_path> orig-<package_name>
+
+Make your changes in your first directory. When you are finished, run the following command in your root bazaar repository:
+
+    diff orig-<package_name> <package_name>  >  <patch_name>.patch
+
+This will create a patch containing the changes you've made to the original package. Finally, go into your first directory and make a _patches_ directory inside the debian directory. Put your patch file inside that patches folder.
+
+### Testing your changes
+
+Rebuild the package
+
+    bzr builddeb -- -S -us -uc
+
+Next, we'll have pbuilder make it into something that can be installed. Fill in release with the Ubuntu release the package is targeted for (typically Vivid).
+
+    pbuilder-dist <release> build../<package>_<version>.dsc
 
 # Merge Requests
 After you have finished your bug and submitted a fix, it is important to set up the merge request to make it easier for the developers to use your code. The general workflow is to push your code to a branch with the following structure
