@@ -1,4 +1,7 @@
 ## Confirmed Bugs
+* [HERE asks to download the android app on first launch](https://bugs.launchpad.net/hundredpapercuts/+bug/1414029)
+* [macchange-gtk misspells "-ending" option by "-endding"](https://bugs.launchpad.net/hundredpapercuts/+bug/1182388
+* [standard misspelled in lxsession-default-apps](https://bugs.launchpad.net/hundredpapercuts/+bug/1404723)
 * ["Party mode" ununderstandable and undocumented](https://bugs.launchpad.net/ubuntu/+source/rhythmbox/+bug/329389)
 * [Nautilus pathbar pressed button is higher normal](https://bugs.launchpad.net/ubuntu/+source/ubuntu-themes/+bug/1369399)
 
