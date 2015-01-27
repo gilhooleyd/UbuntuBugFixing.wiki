@@ -33,26 +33,26 @@ When linux was first created packagers did not use specific version control. Ins
 ### Traditional packaging
 #### Example Code
 * Get package (not recommended)--
-
-    apt-get source <package_name>
+ 
+        apt-get source <package_name>
 	
 * Get package from dev release (recommended) --
 
-    pull-lp-source <package_name>
+        pull-lp-source <package_name>
 	
 * Get package for specific release --
 
-    pull-lp-source <package_name> <version>
+        pull-lp-source <package_name> <version>
 	
 #### Deb Diffs
 * This is what one should submit as a bug fix to a traditional package
 * Build package first --
 
-    debuild -S
+        debuild -S
 	
 * Structure --
 
-    debdiff <package_name>_1.0-1.dsc <package_name>_1.0-1ubuntu1.dsc
+        debdiff <package_name>_1.0-1.dsc <package_name>_1.0-1ubuntu1.dsc
 	
  [More information can be found here](http://packaging.ubuntu.com/html/traditional-packaging.html)
 
