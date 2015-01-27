@@ -59,8 +59,9 @@ When linux was first created packagers did not use specific version control. Ins
 ### Ubuntu Distributed Development (UDD)
  [More information can be found here](http://packaging.ubuntu.com/html/udd-intro.html) 
 
+## Finding a bug
+
 ## Fixing Bugs with Bazaar
-<FINDING A BUG>
 
 ### Preparing for Edits
 
@@ -108,11 +109,23 @@ Next, we'll have pbuilder make it into something that can be installed. Fill in 
 
     pbuilder-dist <release> build../<package>_<version>.dsc
 
-# Merge Requests
-After you have finished your bug and submitted a fix, it is important to set up the merge request to make it easier for the developers to use your code. The general workflow is to push your code to a branch with the following structure
+You can now install the new package to test it. Move into your pbuilder/<release>_result/ directory and run:
 
-    lp:~<user-id>/ubuntu/<distroseries>/<package>/<branch-name>
+    sudo dpkg -i <package>_<version>.deb
 
-Next open the bug page (this can be done with `bzr lp-open`) and click the "Propose for merging into another branch"
+The package is now on your system. Use and test the package to ensure everything still works.
 
+### Pushing your changes
+
+When you are certain that the bug is fixed (and no new ones have been introduced!) it is time to commit and push your changes. First, you should update the Changelog. The command: `dch -i` will bring you to the Changelog with a template. Fill out the the rest of the update and save the Changelog
+
+Next, `debcommit` will commit the changes you've made to the package.
+
+Finally, push your commit to launchpad with:
+
+    bzr push lp:~<yourlpid>/ubuntu/<release>/<package>/<branchname>
+
+Propose this push for merging by running `bzr lp-propose` and clicking the 'Propose for merging link' in the page it brings you to. 
 You may wish to include a debdiff with your merge proposal to make things easier for developers.
+
+Congratulations, you've submitted your first bug fix!
