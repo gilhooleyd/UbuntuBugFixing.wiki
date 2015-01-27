@@ -24,20 +24,35 @@ The debootstrap command will create a light Ubuntu filesystem in a specified fol
 More information on these commands can be found [here](http://packaging.ubuntu.com/html/chroots.html).
 
 ### TestDrive
-Testdrive is usefull for when you need a full virtualized environment for testing.[here](https://wiki.ubuntu.com/QATeam/Testdrive Installation guide is here)
+Testdrive is useful for when you need a full virtualized environment for testing. More information can be found [here.](https://wiki.ubuntu.com/QATeam/Testdrive Installation guide is here)
 
 ## Package Types
 When linux was first created packagers did not use specific version control. Instead, they created layered tarballs with each official version and implemented changes from different developers in the form of "patches". Many packages are still maintained in this way, so it is necessary to know how to use both the apt-get system of obtaining source code as well as using bazaar (Ubuntu's version control).
 
 ### Traditional packaging
 #### Example Code
-* Get package (not recommended)-- 'apt-get source <package_name>'
-* Get package from dev release (recommended) -- 'pull-lp-source <package_name>'
-* Get package for specific release -- 'pull-lp-source <package_name> <version>'
+* Get package (not recommended)--
+
+    apt-get source <package_name>
+	
+* Get package from dev release (recommended) --
+
+    pull-lp-source <package_name>
+	
+* Get package for specific release --
+
+    pull-lp-source <package_name> <version>
+	
 #### Deb Diffs
 * This is what one should submit as a bug fix to a traditional package
-* Build package first -- 'debuild -S'
-* Structure -- 'debdiff <package_name>_1.0-1.dsc <package_name>_1.0-1ubuntu1.dsc'
+* Build package first --
+
+    debuild -S
+	
+* Structure --
+
+    debdiff <package_name>_1.0-1.dsc <package_name>_1.0-1ubuntu1.dsc
+	
  [More information can be found here](http://packaging.ubuntu.com/html/traditional-packaging.html)
 
 ### Ubuntu Distributed Development (UDD)
@@ -46,8 +61,9 @@ When linux was first created packagers did not use specific version control. Ins
 
 # Merge Requests
 After you have finished your bug and submitted a fix, it is important to set up the merge request to make it easier for the developers to use your code. The general workflow is to push your code to a branch with the following structure
-'lp:~<user-id>/ubuntu/<distroseries>/<package>/<branch-name>'
 
-Next open the bug page (this can be done with 'bzr lp-open') and click the "Propose for merging into another branch"
+    lp:~<user-id>/ubuntu/<distroseries>/<package>/<branch-name>
+
+Next open the bug page (this can be done with `bzr lp-open`) and click the "Propose for merging into another branch"
 
 You may wish to include a debdiff with your merge proposal to make things easier for developers.
