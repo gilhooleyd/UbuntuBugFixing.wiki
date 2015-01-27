@@ -81,6 +81,10 @@ Next, you will need to get the source code. The package path may be found by cli
 
     bzr branch <package_path>
 
+Ensure that the branch status is CURRENT. If it is not (status says OUT OF DATE), delete the folder that was just retrieved and instead run the following command:
+
+    pull-lp-source <package_name>
+
 Move into the package directory
 
     cd <package_name>
