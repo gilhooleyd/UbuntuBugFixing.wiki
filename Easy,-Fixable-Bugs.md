@@ -1,5 +1,6 @@
 ## Confirmed Bugs
 * [HERE asks to download the android app on first launch](https://bugs.launchpad.net/hundredpapercuts/+bug/1414029)
+    * Another Related bug (UNCONFIRMED) https://bugs.launchpad.net/udd/+bug/995190
 * [macchange-gtk misspells "-ending" option by "-endding"](https://bugs.launchpad.net/hundredpapercuts/+bug/1182388)
 * [standard misspelled in lxsession-default-apps](https://bugs.launchpad.net/hundredpapercuts/+bug/1404723)
 * ["Party mode" ununderstandable and undocumented](https://bugs.launchpad.net/ubuntu/+source/rhythmbox/+bug/329389)
