@@ -105,7 +105,7 @@ If there is no patch system installed for that package yet, the command will fai
 
 Make your changes in your first directory. When you are finished, run the following command in your root bazaar repository:
 
-    diff orig-<package_name> <package_name>  >  <patch_name>.patch
+    diff -r orig-<package_name> <package_name>  >  <patch_name>.patch
 
 This will create a patch containing the changes you've made to the original package. Finally, go into your first directory and make a _patches_ directory inside the debian directory. Put your patch file inside that patches folder.
 
