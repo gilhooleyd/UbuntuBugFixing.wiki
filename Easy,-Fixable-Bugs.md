@@ -10,4 +10,5 @@
 
 ## Fixed Bugs! Hoorah!
 * [macchange-gtk misspells "-ending" option by "-endding"](https://bugs.launchpad.net/hundredpapercuts/+bug/1182388) (Fixed by Dennis)
-* [Nautilus pathbar pressed button is higher normal] (Proved False by Yash)
+* [Nautilus pathbar pressed button is higher normal]
+(Proved False by Yosh)
