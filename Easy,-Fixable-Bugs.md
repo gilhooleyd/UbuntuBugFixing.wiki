@@ -3,7 +3,6 @@
     * Another Related bug (UNCONFIRMED) https://bugs.launchpad.net/udd/+bug/995190
 * [standard misspelled in lxsession-default-apps](https://bugs.launchpad.net/hundredpapercuts/+bug/1404723)
 * ["Party mode" ununderstandable and undocumented](https://bugs.launchpad.net/ubuntu/+source/rhythmbox/+bug/329389)
-* [Nautilus pathbar pressed button is higher normal](https://bugs.launchpad.net/ubuntu/+source/ubuntu-themes/+bug/1369399)
 
 ## Unconfirmed Bugs
 * [Progress window is confusingly closeable] (https://bugs.launchpad.net/ubuntu/+source/update-manager
@@ -11,3 +10,4 @@
 
 ## Fixed Bugs! Hoorah!
 * [macchange-gtk misspells "-ending" option by "-endding"](https://bugs.launchpad.net/hundredpapercuts/+bug/1182388) (Fixed by Dennis)
+* [Nautilus pathbar pressed button is higher normal] (Proved False by Yash)
