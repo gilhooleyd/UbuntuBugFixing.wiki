@@ -117,7 +117,7 @@ Rebuild the package
 
 Next, we'll have pbuilder make it into something that can be installed. Fill in release with the Ubuntu release the package is targeted for (typically Vivid).
 
-    pbuilder-dist <release> build../<package>_<version>.dsc
+    pbuilder-dist <release> build ../<package>_<version>.dsc
 
 You can now install the new package to test it. Move into your pbuilder/<release>_result/ directory and run:
 
