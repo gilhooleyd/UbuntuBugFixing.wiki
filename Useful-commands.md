@@ -38,7 +38,7 @@ The -l flag will only output the files where a match was found. Alternatively th
 The -n flag shows line numbers from files. Pretty simple.
 
 ### Using grep with find
-*Find all .c files that contain 'myvar': `find -name *.c . -exec grep -l 'myvar' {}`
-*Find all files with 'myvar' edited less than 5 minutes ago: `find -mmin -5 -exec grep -l 'myvar' {}`
+Find all .c files that contain 'myvar': `find -name *.c . -exec grep -l 'myvar' {}`
+Find all files with 'myvar' edited less than 5 minutes ago: `find -mmin -5 -exec grep -l 'myvar' {}`
 
  
