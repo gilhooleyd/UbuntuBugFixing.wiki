@@ -2,9 +2,13 @@
 * Always use tab completion! This will save you a ton of typing
 * Never repeat commands! You can always search through your previous commands with with `Control-r`
 * Make bash aliases! For long commands/functions that you find yourself running it is very helpful to have an alias
+* Bash will complete `!!` to the last run command. Very useful for when you forgot sudo.
+** Ex: `apt-get update` then `sudo !!` 
 
 ## Getting help -- The `man` command
 This command is at the top because it will be the most useful all-around command for help. Always use it when you need more information or are looking for the right flag
+### Keybindings
+The man page will have vim keybindings by default. You can move up/down/left/right with k/j/h/l. The `/` key does forward search and the `?` does backwards search. `n` and `N` goes forward and backward in matches.
 
 ## Finding files -- The `find` command
 This is one of the most helpful commands to find specific files. By default it will simply print out all of the files in the present directory or any directory that it is given. Ex: `find .` or `find \`
@@ -31,3 +35,10 @@ Ex: Searching through directories `grep 'needle' -r haystackfolder/`
 The -l flag will only output the files where a match was found. Alternatively the -L flag will only output the files where a match was NOT found.
 
 ### Show line numbers -- the `-n` flag 
+The -n flag shows line numbers from files. Pretty simple.
+
+### Using grep with find
+Find all .c files that contain 'myvar': `find -name *.c . -exec grep -l 'myvar' {}`
+Find all files with 'myvar' edited less than 5 minutes ago: `find -mmin -5 -exec grep -l 'myvar' {}`
+
+ 
