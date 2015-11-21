@@ -143,15 +143,20 @@ You can now test to see that your change has fixed the bug. If it has, great! Yo
 
 ### Pushing your changes
 
-When you are certain that the bug is fixed (and no new ones have been introduced!) it is time to commit and push your changes. First, you should update the Changelog. The command: `dch -i` will bring you to the Changelog with a template. Fill out the the rest of the update and save the Changelog
+When you are certain that the bug is fixed (and no new ones have been introduced!) it is time to commit and push your changes. First, you should update the Changelog. Ensure you are in your git directory and run:
 
-Next, `debcommit` will commit the changes you've made to the package.
+    dch -i
 
-Finally, push your commit to launchpad with:
+to be brought to the Changelog with a nearly complete template. Fill out the blank space with a description of what you fixed, and exit the file. Next, commit your changes by running:
 
-    bzr push lp:~<yourlpid>/ubuntu/<release>/<package>/<branchname>
+    debcommit -a
 
-Propose this push for merging by running `bzr lp-propose` and clicking the 'Propose for merging link' in the page it brings you to. 
-You may wish to include a debdiff with your merge proposal to make things easier for developers.
+This essentially git commits all your files, but uses your Changelog entry to generate the commit message. Finally, push your code to launchpad by running:
 
-Congratulations, you've submitted your first bug fix!
+    git push --set-upstream origin <branch_name>
+
+You're almost there! All you have to do now is submit a merge proposal. Open up [Launchpad](https://launchpad.net/) in your browser, sign in, and go to your page (by clicking your user id in the top-right corner). Navigate to the 'Code' tab, then click on 'View git repositories'. Click on the package you were working on, then select the branch you pushed with. Then click the 'Propose for merging' button.
+
+In the form that appears, you should only fill out the first three boxes. The 'Target Repository' is the package listed under the 'Code' tab for the package and release you worked on. For example, if the package you were working was called "cool_package", and you submitted a fix for Wily (the Ubuntu release), your Target Repository would probably be "lp:ubuntu/wily/cool_package". Target reference path should almost always be 'master'. You should also write a brief description of what you fixed in the corresponding field as well.
+
+With those filled out, hit 'Propose Merge' in delight. You've just submitted your first bug fix!
