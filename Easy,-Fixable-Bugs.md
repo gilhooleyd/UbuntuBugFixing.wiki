@@ -1,14 +1,15 @@
-## Confirmed Bugs
-* [HERE asks to download the android app on first launch](https://bugs.launchpad.net/hundredpapercuts/+bug/1414029)
-    * Another Related bug (UNCONFIRMED) https://bugs.launchpad.net/udd/+bug/995190
-* [standard misspelled in lxsession-default-apps](https://bugs.launchpad.net/hundredpapercuts/+bug/1404723)
+## Roaming Bugs
+* [Unnecessary thai-fonts dependency](https://bugs.launchpad.net/ubuntu/+source/phatch/+bug/1214608)
+* [Ridiculously misleading error message](https://bugs.launchpad.net/ubuntu/+source/shadow/+bug/590300)
+* [Password remove type](https://bugs.launchpad.net/ubuntu/+source/shadow/+bug/1493014)
+* [libqb typo](https://bugs.launchpad.net/ubuntu/+source/libqb/+bug/1262232)
+* [Timestamp not displayed correctly](https://bugs.launchpad.net/ubuntu/+source/unar/+bug/1393322)
+* ["Install Ubuntu" should have ellipse](https://bugs.launchpad.net/ubuntu/+source/libqb/+bug/1262232)
+* [Appearance settings checkboxes aren't aligned](https://bugs.launchpad.net/ubuntu/+source/unity-control-center/+bug/1102039)
+* [Space before ";" breaks php.ini parsing](https://bugs.launchpad.net/ubuntu/+source/php5/+bug/1242743)
 * ["Party mode" ununderstandable and undocumented](https://bugs.launchpad.net/ubuntu/+source/rhythmbox/+bug/329389)
 
-## Unconfirmed Bugs
-* [Progress window is confusingly closeable] (https://bugs.launchpad.net/ubuntu/+source/update-manager
-* ["Install Ubuntu" should have ellipse] (https://bugs.launchpad.net/ubuntu/+source/update-manager/+bug/1297137)/+bug/1297137)
+## A bit more challenging bugs
 
 ## Fixed Bugs! Hoorah!
-* [macchange-gtk misspells "-ending" option by "-endding"](https://bugs.launchpad.net/hundredpapercuts/+bug/1182388) (Fixed by Dennis)
-* [Nautilus pathbar pressed button is higher normal]
-(https://bugs.launchpad.net/ubuntu/+source/ubuntu-themes/+bug/1369399) (Proved False by Yosh)
+* None ...
