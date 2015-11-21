@@ -36,7 +36,7 @@ Testdrive is useful for when you need a full virtualized environment for testing
 ## Setup
 Before you start contributing to Ubuntu, your system must be properly configured with the right tools. Visit [this link](http://packaging.ubuntu.com/html/getting-set-up.html) and follow everything on the page to get set up with Launchpad and Bazaar.
 
-Since we're using git for version control, we will need some additional set up. To get gbp, a tool for building git repositories into debian packages, open a terminal and run:
+Since we're using git for version control, we will need some additional setup. To get gbp, a tool for building git repositories into debian packages, open a terminal and run:
 
         sudo apt-get install git-buildpackage
 
@@ -61,61 +61,85 @@ When searching for bugs on your own, there are a few things you can do to maximi
 
 * You may also try searching 'bitesize' on [Launchpad](https://bugs.launchpad.net/). The bugs you'll find there are confirmed by developers to be small enough for beginners to handle. 
 
-## Fixing Bugs with Bazaar
+## Fixing a Bug
 
 ### Preparing for Edits
 
-Once you've found a bug, you will need create a bazaar repository for the source code:
+Once you've found a bug, you will need to get the source code for that package. First, create a dedicated folder for the package and move into it:
 
-    bzr init-repo <package_name>
+    cd
+    mkdir OS-<package>
+    cd OS-<package>
 
-Next, you will need to get the source code. The package path may be found by clicking the package in the bug description, then clicking on the top-left. The first link starting with 'lp' is typically the one you want:
+Next, actually get the package source code:
 
-    bzr branch <package_path>
+    sudo apt-get source <package>
 
-Ensure that the branch status is CURRENT. If it is not (status says OUT OF DATE), it is probably best to find a new bug for now. The brave and adventurous may try to download the development source (using the method described in 'Traditional Packaging') above and forge their way through the issue.
+Now, we will have gbp create a git-based directory for us to work with:
 
-Move into the package directory
+    gbp import-dsc <package.dsc>
 
-    cd <package_name>
+This will likely create a directory similar to the one you just downloaded, except without the version number. Be sure to use this directory when you perform your changes! Finally, install the dependencies for the package:
 
-It is a good idea to build the package now to ensure it doesn't have any fatal errors beforehand (some of the newer packages are too broken to even test!). This will also alert you if you don't have the dependencies required to build the package
+    sudo apt-get build-dep <package>
 
-    bzr builddeb -- -S -us -uc
+It is a good idea to build the package now to ensure it doesn't have any fatal errors beforehand (some of the newer packages are too broken to even test!). First, move into the shiny, new git directory:
 
-### Creating a patch
+    cd <package>
 
-If you are able to get the package to build, its time to start fixing the bug! First, try to create a patch:
+Then build it:
 
-    edit-patch <patch_name>
+    sudo gbp buildpackage -us -uc
 
-If the command completes successfully, you are good to go. Make your changes in the package, and press <Ctrl-d> to exit the edit-patch shell when you are finished.
+Once gbp finishes its thing (it may take a while), move up into the parent directory, and install it:
 
-If there is no patch system installed for that package yet, the command will fail. In that case, move back into your root bazaar repository, and get a copy of the branch for comparison:
+    cd ..
+    sudo dpkg -i <package>.deb
 
-    bzr branch <package_path> orig-<package_name>
+Now you should have the package installed on your machine, and it is ready to run. Here, you typically try to find the bug yourself, to ensure you understand what you are trying to fix.
 
-Make your changes in your first directory. When you are finished, run the following command in your root bazaar repository:
+When you are finished testing the original package, we will need to remake the git repository (gbp adds a lot of files used for building). Return to the parent directory, and delete the old git repo (the rm instruction may require sudo):
 
-    diff -r orig-<package_name> <package_name>  >  <patch_name>.patch
+    cd ~/OS-<package>
+    rm -rf <package>
 
-This will create a patch containing the changes you've made to the original package. Finally, go into your first directory and make a _patches_ directory inside the debian directory. Put your patch file inside that patches folder.
+Then remake it, like before:
 
-### Testing your changes
+    gbp import-dsc <package.dsc>
 
-Rebuild the package
+### Making a Change
 
-    bzr builddeb -- -S -us -uc
+If you are able to get the package to build, its time to start fixing the bug! First, create a separate branch for your changes:
 
-Next, we'll have pbuilder make it into something that can be installed. Fill in release with the Ubuntu release the package is targeted for (typically Vivid).
+    git checkout -b <branch_name>
 
-    pbuilder-dist <release> build ../<package>_<version>.dsc
+The convention is to have the branch name be the name of the bug you're trying to fix, followed by "-fix". For example "git checkout -b incomplete_wiki-fix".
 
-You can now install the new package to test it. Move into your pbuilder/<release>_result/ directory and run:
+You should also add the remote you will eventually be pushing your patch to:
 
-    sudo dpkg -i <package>_<version>.deb
+    git remote add origin lp:~<launchpad_username>/<package>
 
-The package is now on your system. Use and test the package to ensure everything still works.
+After that, you're finally ready to dig into the source code! Find the error, and fix the bug with your power programming skills.
+
+When you believe you are finished, you should re-build the package to ensure the bug is fixed. It will be easiest to copy the directory you are working in and build that, so it doesn't get filled with build files. Change into the parent directory and copy your git directory:
+
+    cd ~/OS-<package>
+    cp -r <package> <package>-test
+
+Now, move into the copied directory, commit all the files you've changed, and build the package:
+
+    cd <package>-test
+    git add -A
+    git commit -am "Commit just for building"
+    sudo gbp buildpackage -us -uc
+
+When it finishes building, cd into the parent directory, delete your testing directory and re-install the package
+
+    cd ..
+    rm -rf <package>-test
+    sudo dpkg -i <package>.deb
+
+You can now test to see that your change has fixed the bug. If it has, great! You can move on. If not, you will have to attempt another fix and try again...
 
 ### Pushing your changes
 
