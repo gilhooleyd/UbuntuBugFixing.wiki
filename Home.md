@@ -1,30 +1,20 @@
 ## Important Links
-https://bugs.launchpad.net/ubuntu/+bugs?field.searchtext=&field.status:list=TRIAGED&assignee_option=none&field.assignee=&field.bug_reporter=&field.bug_commenter=&field.subscriber=&field.structural_subscriber=&field.component-empty-marker=1&field.tag=bitesize&field.tags_combinator=ANY&field.status_upstream-empty-marker=1&field.has_cve.used=&field.omit_dupes.used=&field.omit_dupes=on&field.affects_me.used=&field.has_no_package.used=&field.has_patch.used=&field.has_branches.used=&field.has_branches=on&field.has_no_branches.used=&field.has_no_branches=on&field.has_blueprints.used=&field.has_blueprints=on&field.has_no_blueprints.used=&field.has_no_blueprints=on&search=Search&orderby=-date_last_updated&start=0[Most recent bite-sized bugs]
+[Most recent bite-sized bugs](https://bugs.launchpad.net/ubuntu/+bugs?field.searchtext=&field.status:list=TRIAGED&assignee_option=none&field.assignee=&field.bug_reporter=&field.bug_commenter=&field.subscriber=&field.structural_subscriber=&field.component-empty-marker=1&field.tag=bitesize&field.tags_combinator=ANY&field.status_upstream-empty-marker=1&field.has_cve.used=&field.omit_dupes.used=&field.omit_dupes=on&field.affects_me.used=&field.has_no_package.used=&field.has_patch.used=&field.has_branches.used=&field.has_branches=on&field.has_no_branches.used=&field.has_no_branches=on&field.has_blueprints.used=&field.has_blueprints=on&field.has_no_blueprints.used=&field.has_no_blueprints=on&search=Search&orderby=-date_last_updated&start=0)
 
-http://packaging.ubuntu.com/html/getting-set-up.html[Setup]
+[Setup](http://packaging.ubuntu.com/html/getting-set-up.html)
 
-## Setup
-Before you start contributing to Ubuntu, your system must be properly configured with the right tools. Visit http://packaging.ubuntu.com/html/getting-set-up.html[this link] and follow everything on the page to get set up with Launchpad and Bazaar.
+[Tutorial](http://packaging.ubuntu.com/html/fixing-a-bug.html) (note: they use bazaar for version control, we will use git)
 
-Since we're using git for version control, we will need some additional set up. Run:
-
-        sudo apt-get install git-buildpackage
-
-to get gbp, a tool for building git repositories into debian packages. Afterwards, create the file ~/.gitconfig and add the following lines:
-
-        [url "git+ssh://<user>@git.launchpad.net/"]
-            insteadof = lp:
-
-where <user> is your launchpad user name. After that, you should be all set up and ready to go!
+# General Information
 
 ## Dev communication
-### IRC channels
-#### Freenode
+#### IRC channel: Freenode
 \#ubuntu-quality -- the new and improved bug fixers  
 \#ubuntu-bugs -- older but still popular bug fixers  
+\#ubuntu-devel
 \#ubuntu -- general help  
-\#ubuntu-devel  
 \#ubuntu-desktop -- for gnome, unity, etc help  
+
 #### Mailing Lists  
 https://lists.ubuntu.com/mailman/listinfo/ubuntu-devel-announce (announce-only, the most important development announcements go here)  
 https://lists.ubuntu.com/mailman/listinfo/ubuntu-devel (general Ubuntu development discussion)  
@@ -41,37 +31,25 @@ More information on these commands can be found [here](http://packaging.ubuntu.c
 ### TestDrive
 Testdrive is useful for when you need a full virtualized environment for testing. More information can be found [here.](https://wiki.ubuntu.com/QATeam/Testdrive Installation guide is here)
 
-## Package Types
-When linux was first created packagers did not use specific version control. Instead, they created layered tarballs with each official version and implemented changes from different developers in the form of "patches". Many packages are still maintained in this way, so it is necessary to know how to use both the apt-get system of obtaining source code as well as using bazaar (Ubuntu's version control).
+# Tutorial
 
-### Traditional packaging
-#### Example Code
-* Get package (not recommended)--
- 
-        apt-get source <package_name>
-	
-* Get package from dev release (recommended) --
+## Setup
+Before you start contributing to Ubuntu, your system must be properly configured with the right tools. Visit [this link](http://packaging.ubuntu.com/html/getting-set-up.html) and follow everything on the page to get set up with Launchpad and Bazaar.
 
-        pull-lp-source <package_name>
-	
-* Get package for specific release --
+Since we're using git for version control, we will need some additional set up. To get gbp, a tool for building git repositories into debian packages, open a terminal and run:
 
-        pull-lp-source <package_name> <version>
-	
-#### Deb Diffs
-* This is what one should submit as a bug fix to a traditional package
-* Build package first --
+        sudo apt-get install git-buildpackage
 
-        debuild -S
-	
-* Structure --
+Afterwards, create or open the file ~/.gitconfig
 
-        debdiff <package_name>_1.0-1.dsc <package_name>_1.0-1ubuntu1.dsc
-	
- [More information can be found here](http://packaging.ubuntu.com/html/traditional-packaging.html)
+        nano ~/.gitconfig
 
-### Ubuntu Distributed Development (UDD)
- [More information can be found here](http://packaging.ubuntu.com/html/udd-intro.html) 
+And add the following lines:
+
+        [url "git+ssh://USER@git.launchpad.net/"]
+            insteadof = lp:
+
+where USER is your launchpad user name. After that, you should be all set up and ready to go!
 
 ## Finding a bug
 
