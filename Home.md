@@ -109,8 +109,9 @@ Then remake it, like before:
 
 ### Making a Change
 
-If you are able to get the package to build, its time to start fixing the bug! First, create a separate branch for your changes:
+If you are able to get the package to build, its time to start fixing the bug! First, change into your git directory and create a separate branch for your changes:
 
+    cd <project>
     git checkout -b <branch_name>
 
 The convention is to have the branch name be the name of the bug you're trying to fix, followed by "-fix". For example "git checkout -b incomplete_wiki-fix".
