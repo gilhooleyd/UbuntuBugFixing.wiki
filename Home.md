@@ -156,7 +156,7 @@ This essentially git commits all your files, but uses your Changelog entry to ge
 
     git push --set-upstream origin <branch_name>
 
-You're almost there! All you have to do now is submit a merge proposal. Open up [Launchpad](https://launchpad.net/) in your browser, sign in, and go to your page (by clicking your user id in the top-right corner). Navigate to the 'Code' tab, then click on 'View git repositories'. Click on the package you were working on, then select the branch you pushed with. Then click the 'Propose for merging' button.
+You're almost there! All you have to do now is submit a merge proposal. Open up [Launchpad](https://launchpad.net/) in your browser, sign in, and go to your page (by clicking your user id in the top-right corner). Navigate to the 'Code' tab, then click on 'View git repositories'. Click on the package you were working on, then select the branch you pushed with. Then click the 'Propose for merging' button (Note: it seems to take some time for the 'Propose for Merging' button to appear, so don't despair if it's not there right away).
 
 In the form that appears, you should only fill out the first three boxes. The 'Target Repository' is the package listed under the 'Code' tab for the package and release you worked on. For example, if the package you were working was called "cool_package", and you submitted a fix for Wily (the Ubuntu release), your Target Repository would probably be "lp:ubuntu/wily/cool_package". Target reference path should almost always be 'master'. You should also write a brief description of what you fixed in the corresponding field as well.
 
