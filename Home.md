@@ -127,12 +127,12 @@ When you believe you are finished, you should re-build the package to ensure the
     cd ~/OS-<package>
     cp -r <package> <package>-test
 
-Now, move into the copied directory, commit all the files you've changed, and build the package:
+Now, move into the copied directory, commit all the files you've changed, and build the package (note the extra flag for branch name on buildpackage):
 
     cd <package>-test
     git add -A
     git commit -am "Commit just for building"
-    sudo gbp buildpackage -us -uc
+    sudo gbp buildpackage -us -uc --git-debian-branch=<branch_name>
 
 When it finishes building, cd into the parent directory, delete your testing directory and re-install the package
 
