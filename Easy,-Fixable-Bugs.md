@@ -12,7 +12,7 @@
 ## A bit more challenging bugs
  * [CD burner should show total size to be burned](https://bugs.launchpad.net/hundredpapercuts/+bug/19397)
  * ["Open location" dialog closes on invalid path](https://bugs.launchpad.net/hundredpapercuts/+bug/385785)
- * 
+ * [Unclear which workspace is currently displayed](https://bugs.launchpad.net/hundredpapercuts/+bug/407292)
 
 ## Fixed Bugs! Hoorah!
 * None ...
