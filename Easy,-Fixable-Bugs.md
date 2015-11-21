@@ -1,7 +1,7 @@
 ## Roaming Bugs
 * [Unnecessary thai-fonts dependency](https://bugs.launchpad.net/ubuntu/+source/phatch/+bug/1214608)
 * [Ridiculously misleading error message](https://bugs.launchpad.net/ubuntu/+source/shadow/+bug/590300)
-* [Password remove type](https://bugs.launchpad.net/ubuntu/+source/shadow/+bug/1493014)
+* [Password remove typo](https://bugs.launchpad.net/ubuntu/+source/shadow/+bug/1493014)
 * [libqb typo](https://bugs.launchpad.net/ubuntu/+source/libqb/+bug/1262232)
 * [Timestamp not displayed correctly](https://bugs.launchpad.net/ubuntu/+source/unar/+bug/1393322)
 * ["Install Ubuntu" should have ellipse](https://bugs.launchpad.net/ubuntu/+source/libqb/+bug/1262232)
